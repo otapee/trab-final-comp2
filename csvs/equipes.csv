@@ -1,0 +1,21 @@
+nome,cidade_sede,saf,nome_estadio,capacidade_estadio
+Atlético Mineiro,Belo Horizonte,False,Arena Atlético Mineiro,45000
+Bahia,Salvador,True,Arena Bahia,45000
+Botafogo,Rio de Janeiro,True,Nilton Santos,44661
+Ceará,Fortaleza,False,Arena Ceará,45000
+Corinthians,São Paulo,False,Arena Corinthians,45000
+Cruzeiro,Belo Horizonte,True,Arena Cruzeiro,45000
+Flamengo,Rio de Janeiro,False,Arena Flamengo,45000
+Fluminense,Rio de Janeiro,False,Arena Fluminense,45000
+Fortaleza,Fortaleza,True,Arena Fortaleza,45000
+Grêmio,Porto Alegre,False,Arena Grêmio,45000
+Internacional,Porto Alegre,False,Arena Internacional,45000
+Juventude,Caxias do Sul,False,Arena Juventude,45000
+Mirassol,Mirassol,False,Arena Mirassol,45000
+Palmeiras,São Paulo,False,Arena Palmeiras,45000
+Red Bull Bragantino,Bragança Paulista,True,Arena Red Bull Bragantino,45000
+Santos,Santos,False,Arena Santos,45000
+Sport,Recife,False,Arena Sport,45000
+São Paulo,São Paulo,False,Arena São Paulo,45000
+Vasco da Gama,Rio de Janeiro,True,Arena Vasco da Gama,45000
+Vitória,Salvador,True,Arena Vitória,45000
