@@ -6,6 +6,21 @@ from classes.jogador import Jogador  #
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# sugestão:
+# faça uma funçao 'main' que executa as etapas, uma por uma.
+# cada etapa deve ser uma funçao separada, que faz uma única coisa.
+# exemplo:
+# def main():
+#     ler_arqs_entrada()
+#     cria_contratos()
+#     etc()
+#     gera_csv_saida()
+#     gera_graficos()
+# assim fica muito mais fácil de entender o código, e principalmente muito mais fácil
+# de testar e navegar o código.
+
+# sugestão: para caminhos de arquivos, use Path, assim a implementação fica independente do S.O.
+# pd.read_csv(Path("csvs", "equipes.csv"))
 df_equipes = pd.read_csv("csvs/equipes.csv")
 df_jogadores = pd.read_csv("csvs/jogadores.csv")
 df_contratos = pd.read_csv("csvs/contratos.csv")
@@ -14,6 +29,10 @@ df_participacoes = pd.read_csv("csvs/participacoes.csv")
 
 # print(df_participacoes.head(50))
 
+# sugestão: em vez de inserir o objeto equipe na lista, depois atualizar saf e estadio,
+# fazer ao contrário. Cria o objeto, atualiza o saf e estadio, depois insere na lista.
+# assim vc nem precisa da variável indice.
+# veja como fica no contratos!
 equipes: list[Equipe] = []
 for indice, row in df_equipes.iterrows():
     equipes.append(Equipe(row["nome"], row["cidade_sede"]))
@@ -32,6 +51,11 @@ dicionario_nome_equipes = {e.nome: e for e in equipes}
 
 contratos: list[Contrato] = []
 for indice, row in df_contratos.iterrows():
+    # sugestão: o método 'get' do dicionario é o mesmo que por o elemento entre colchetes.
+    # Essa forma de escrever funciona, mas não é muito pytonica. Eu acho que se usa o get
+    # quando vc não sabe se a chave existe e não quer uma exception, mas não tenho certeza
+    # absoluta.
+    # dicionario_nome_equipes[row["nome_equipe"]]
     equipe_objeto = dicionario_nome_equipes.get(row["nome_equipe"])
     jogador_objeto = dicionario_jogadores_cpf.get(row["cpf"])
 
@@ -64,6 +88,9 @@ for indice, row in df_participacoes.iterrows():
 
 campeonato.participacoes = participacoes
 
+# sugestão: existe algum modo de abrir os arquivos que é um "overwrite"
+# eu só não lembro qual é kkkk pesquisa aí! Outra coisa, o encoding utf-8
+# já não é o padrão? acho que é desnecessário especificar utf-8.
 # limpando arquivo
 with open("campeoes.csv", "w") as file:
     pass
@@ -113,7 +140,8 @@ with open("indisciplinados.csv", "w", encoding="utf-8") as file:
             f"{campeonato.nome},{ano},{nome_equipe},{nome_jogador_filtrado},{cartoes_ama},{cartoes_verm}\n"
         )
 
-
+# sugestão: segregar a geração de gráficos para outro script. Sua main já está
+# gigante!
 # 1. Gráfico de linhas: Pontuação x ano
 df_campeoes = pd.read_csv("campeoes.csv")
 anos = df_campeoes["ano"]
