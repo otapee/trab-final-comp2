@@ -24,14 +24,14 @@ contratos e campeonatos.
 ## Como executar
 
 Instale as dependências:
-\`\`\`bash
+```bash
 uv sync
-\`\`\`
+```
 
 Execute o programa:
-\`\`\`bash
+```bash
 uv run main.py
-\`\`\`
+```
 
 ## Funcionalidades
 - Leitura e tratamento de dados via Pandas

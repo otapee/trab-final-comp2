@@ -80,5 +80,5 @@ class Campeonato:
     jogador_pior = contrato_pior.pessoa
     equipe_pior = contrato_pior.equipe
     
-    #retorno: Jogador
+    #retorno: (j: Jogador, e: Equipe)
     return (jogador_pior, equipe_pior)
